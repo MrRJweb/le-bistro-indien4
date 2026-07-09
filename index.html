@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Bistro Indien — Steakhouse · Montréal</title>
+<meta name="description" content="Le Bistro Indien — fire-grilled steakhouse and Indian kitchen in the heart of Montréal. 926 Rue Sainte-Catherine E. Reserve a table.">
+<meta name="theme-color" content="#0a0806">
+<meta property="og:title" content="Le Bistro Indien — Steakhouse · Montréal">
+<meta property="og:description" content="Fire. Spice. Fine dining after dark. 926 Rue Sainte-Catherine E, Montréal.">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0806'/><circle cx='50' cy='56' r='30' fill='none' stroke='%23E2743A' stroke-width='4'/><path d='M50 20 Q56 34 50 42 Q44 34 50 20' fill='%23E2743A'/></svg>">
+<style>
+:root{
+  --ink:#0a0806;
+  --ink-2:#100c09;
+  --ink-3:#17110c;
+  --cream:#EFE6D4;
+  --cream-dim:#b9ac95;
+  --ember:#E2743A;
+  --ember-deep:#c95a24;
+  --line:rgba(239,230,212,.13);
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Jost',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--ember);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+.eyebrow{
+  font-size:.72rem;font-weight:400;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--ember);
+}
+
+/* ——— film grain overlay (global) ——— */
+.grain{
+  position:fixed;inset:-120%;z-index:9000;pointer-events:none;
+  opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainshift 0.6s steps(2) infinite;
+}
+@keyframes grainshift{
+  0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}
+  50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-3%)}100%{transform:translate(2%,2%)}
+}
+
+/* ——— nav ——— */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:8000;
+  transition:background .4s ease,border-color .4s ease,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+header.solid{
+  background:rgba(10,8,6,.72);backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.brand{
+  font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.28rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--cream);
+}
+.brand em{color:var(--ember);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+.nav-links a{
+  font-size:.76rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cream-dim);transition:color .25s;
+}
+.nav-links a:hover{color:var(--cream)}
+.btn{
+  display:inline-block;cursor:pointer;font-family:'Jost',sans-serif;
+  font-size:.74rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;
+  padding:13px 28px;border-radius:0;transition:background .3s,color .3s,transform .3s,border-color .3s;
+  border:1px solid var(--ember);background:transparent;color:var(--ember);
+}
+.btn:hover{background:var(--ember);color:var(--ink)}
+.btn-solid{background:var(--ember);color:var(--ink)}
+.btn-solid:hover{background:var(--cream);border-color:var(--cream)}
+.menu-toggle{display:none;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;line-height:1}
+
+/* ——— HERO (scroll-scrub) ——— */
+.hero{position:relative;height:340vh;background:var(--ink)}
+.hero-sticky{
+  position:sticky;top:0;height:100vh;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 62%, rgba(226,116,58,.22), transparent 70%),
+    radial-gradient(circle at 50% 120%, rgba(201,90,36,.35), transparent 55%),
+    #060402;
+}
+.hero-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.2s ease;
+}
+.hero-video.ready{opacity:1}
+.hero-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 45%, transparent 40%, rgba(6,4,2,.82) 100%),
+    linear-gradient(to bottom, rgba(6,4,2,.5) 0%, transparent 22%, transparent 55%, rgba(6,4,2,.9) 100%);
+}
+.hero-content{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 24px;
+}
+.hero-content .eyebrow{margin-bottom:26px;opacity:0;animation:fadeUp 1.4s ease .4s both}
+.hero-content h1{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(2.9rem,10vw,8.2rem);line-height:.98;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--cream);
+  text-shadow:0 4px 60px rgba(0,0,0,.6);
+  opacity:0;animation:fadeUp 1.6s ease .6s both;
+}
+.hero-content h1 .thin{display:block;font-size:.44em;letter-spacing:.5em;font-weight:300;color:var(--ember);margin-top:.5em}
+.hero-content .tag{
+  margin-top:30px;font-size:.95rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--cream-dim);opacity:0;animation:fadeUp 1.6s ease .9s both;
+}
+.scroll-cue{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  font-size:.64rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cream-dim);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:fadeUp 1.6s ease 1.2s both;
+}
+.scroll-cue span{width:1px;height:52px;background:linear-gradient(var(--ember),transparent);animation:cueline 2.2s ease-in-out infinite}
+@keyframes cueline{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ——— cinematic full-bleed video sections ——— */
+.cinema{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.cinema-media{position:absolute;inset:0;overflow:hidden}
+.cinema-media video,.cinema-media .fallback{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.12);
+  width:100%;height:100%;object-fit:cover;will-change:transform;
+}
+.cinema-media .fallback{background:
+  radial-gradient(circle at 40% 30%, rgba(226,116,58,.25), transparent 60%),
+  radial-gradient(circle at 70% 80%, rgba(120,50,20,.4), transparent 60%),var(--ink-2)}
+.cinema-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(6,4,2,.92) 0%, rgba(6,4,2,.62) 42%, rgba(6,4,2,.35) 100%);
+}
+.cinema.right .cinema-media::after{background:linear-gradient(270deg, rgba(6,4,2,.92) 0%, rgba(6,4,2,.6) 42%, rgba(6,4,2,.32) 100%)}
+.cinema-inner{position:relative;z-index:3;width:100%;padding:120px 0}
+.cinema.right .cinema-inner{display:flex;justify-content:flex-end;text-align:right}
+.cinema-copy{max-width:520px}
+.cinema-copy .eyebrow{display:block;margin-bottom:22px}
+.cinema-copy h2{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.05;letter-spacing:.01em;margin-bottom:26px;
+}
+.cinema-copy h2 em{font-style:italic;color:var(--ember)}
+.cinema-copy p{color:var(--cream-dim);font-size:1.06rem;margin-bottom:16px;font-weight:300}
+.cinema-copy p.big{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--cream);line-height:1.4;font-weight:300}
+
+/* ——— MENU ——— */
+#menu{padding:130px 0;background:var(--ink);position:relative}
+.menu-head{text-align:center;max-width:640px;margin:0 auto 76px}
+.menu-head .eyebrow{display:block;margin-bottom:20px}
+.menu-head h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:.02em}
+.menu-head p{color:var(--cream-dim);margin-top:16px;font-size:1rem}
+.menu-list{max-width:860px;margin:0 auto}
+.dish{
+  display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;
+  padding:30px 0;border-top:1px solid var(--line);
+}
+.dish:last-child{border-bottom:1px solid var(--line)}
+.dish .name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:400;letter-spacing:.01em}
+.dish .price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--ember);white-space:nowrap}
+.dish .desc{grid-column:1 / 2;color:var(--cream-dim);font-size:.92rem;max-width:56ch;margin-top:2px}
+.dish .kicker{grid-column:1 / -1;margin-top:10px;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember)}
+.menu-foot{text-align:center;margin-top:54px;color:var(--cream-dim);font-size:.86rem;font-style:italic;font-family:'Cormorant Garamond',serif}
+
+/* ——— RESERVE / VISIT ——— */
+#reserve{padding:130px 0;background:var(--ink-2);border-top:1px solid var(--line)}
+.reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.visit .eyebrow{display:block;margin-bottom:20px}
+.visit h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;margin-bottom:30px}
+.visit-list{list-style:none;margin:30px 0}
+.visit-list li{padding:20px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.visit-list .k{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember)}
+.visit-list .v{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--cream)}
+.visit-list .v a{border-bottom:1px solid var(--line);transition:border-color .25s,color .25s}
+.visit-list .v a:hover{color:var(--ember);border-color:var(--ember)}
+.map-frame{margin-top:26px;border:1px solid var(--line);overflow:hidden;height:260px}
+.map-frame iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.9) contrast(.85) sepia(.2) hue-rotate(-10deg)}
+
+/* form */
+.res-card{background:var(--ink-3);border:1px solid var(--line);padding:48px 44px}
+.res-card h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2rem;margin-bottom:8px}
+.res-card .sub{color:var(--cream-dim);font-size:.9rem;margin-bottom:34px}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:9px}
+.field input,.field select{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+  color:var(--cream);font-family:'Jost',sans-serif;font-size:1rem;font-weight:300;
+  padding:10px 2px;transition:border-color .3s;
+}
+.field input:focus,.field select:focus{border-color:var(--ember);outline:none}
+.field select option{background:var(--ink-3);color:var(--cream)}
+.field input::-webkit-calendar-picker-indicator{filter:invert(.7) sepia(1) saturate(4) hue-rotate(-15deg)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.res-card .btn-solid{width:100%;text-align:center;margin-top:14px;padding:16px;font-size:.78rem;border:none}
+.res-msg{
+  margin-top:22px;padding:18px;border:1px solid var(--ember);background:rgba(226,116,58,.08);
+  color:var(--cream);font-size:.92rem;text-align:center;display:none;
+}
+.res-msg.show{display:block;animation:fadeUp .5s ease}
+.res-msg strong{color:var(--ember);font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+
+/* ——— footer ——— */
+footer{padding:60px 0 44px;background:var(--ink);border-top:1px solid var(--line);text-align:center}
+footer .brand{font-size:1.5rem;display:inline-block;margin-bottom:14px}
+footer p{color:var(--cream-dim);font-size:.82rem;letter-spacing:.05em}
+footer .sep{margin:18px auto 0;width:40px;height:1px;background:var(--ember)}
+
+/* ——— reveal ——— */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ——— responsive ——— */
+@media (max-width:900px){
+  .nav-links{
+    position:fixed;inset:74px 0 auto 0;background:rgba(10,8,6,.97);backdrop-filter:blur(14px);
+    flex-direction:column;align-items:flex-start;gap:24px;padding:32px 28px;
+    border-bottom:1px solid var(--line);display:none;
+  }
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .cinema.right .cinema-inner{justify-content:flex-start;text-align:left}
+  .cinema.right .cinema-media::after{background:linear-gradient(90deg, rgba(6,4,2,.92) 0%, rgba(6,4,2,.6) 45%, rgba(6,4,2,.4) 100%)}
+  .reserve-grid{grid-template-columns:1fr;gap:52px}
+  .dish{grid-template-columns:1fr;gap:4px}
+  .dish .price{grid-row:1;justify-self:start}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .res-card{padding:36px 26px}
+  .field-row{grid-template-columns:1fr}
+  .hero{height:300vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .grain{animation:none}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ——— NAV ——— -->
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#hero">Le Bistro <em>Indien</em></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#story">Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#private">Private Dining</a></li>
+        <li><a href="#reserve">Visit</a></li>
+        <li><a class="btn btn-solid" href="#reserve">Reserve</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- ——— HERO (scroll-scrub fire clip) ——— -->
+<section class="hero" id="hero">
+  <div class="hero-sticky">
+    <video class="hero-video" id="heroVideo" muted playsinline preload="auto">
+      <source src="assets/hero-fire.mp4" type="video/mp4">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GAJJnOlMngfkgEVQDWdpB2mrmd/hf_20260707_080614_c2a495d9-4740-44ec-97f8-786e5a592f93.mp4" type="video/mp4">
+    </video>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Steakhouse · Montréal</span>
+      <h1>Le Bistro<span class="thin">Indien</span></h1>
+      <p class="tag">Fire · Spice · After Dark</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
+  </div>
+</section>
+
+<!-- ——— STORY (over dishes clip) ——— -->
+<section class="cinema" id="story">
+  <div class="cinema-media">
+    <video class="parallax" muted loop playsinline preload="none">
+      <source src="assets/dishes.mp4" type="video/mp4">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GAJJnOlMngfkgEVQDWdpB2mrmd/hf_20260707_080622_d4d11b75-dc0f-420c-b066-d249058155e5.mp4" type="video/mp4">
+    </video>
+    <div class="fallback" aria-hidden="true"></div>
+  </div>
+  <div class="wrap cinema-inner">
+    <div class="cinema-copy reveal">
+      <span class="eyebrow">The Table</span>
+      <h2>Six dishes.<br><em>Of the menu.</em></h2>
+      <p class="big">Charcoal and cardamom. Slow fire and old spice. A short menu, cooked with intent — nothing to hide behind.</p>
+      <p>We keep it small on purpose. Each plate earns its place, night after night, under the low amber light of Sainte-Catherine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ——— MENU ——— -->
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <span class="eyebrow">The Menu</span>
+      <h2>Six Dishes</h2>
+      <p>Fire-grilled steak and the Indian kitchen, served after dark. Prices in CAD.</p>
+    </div>
+    <div class="menu-list">
+      <div class="dish reveal">
+        <div class="name">Tandoori Ribeye</div>
+        <div class="price">48</div>
+        <div class="desc">Charcoal-grilled 12oz ribeye, black cardamom rub, smoked bone-marrow butter.</div>
+        <div class="kicker">Signature · Open Flame</div>
+      </div>
+      <div class="dish reveal">
+        <div class="name">Murgh Makhani</div>
+        <div class="price">29</div>
+        <div class="desc">Butter chicken — tandoor-charred, tomato and fenugreek, finished with cream.</div>
+      </div>
+      <div class="dish reveal">
+        <div class="name">Lamb Rogan Josh</div>
+        <div class="price">34</div>
+        <div class="desc">Slow-braised lamb shank, Kashmiri chili, clove and cinnamon.</div>
+      </div>
+      <div class="dish reveal">
+        <div class="name">Saffron Lamb Biryani</div>
+        <div class="price">32</div>
+        <div class="desc">Sealed basmati, saffron, fried shallots, burnt-onion raita.</div>
+      </div>
+      <div class="dish reveal">
+        <div class="name">Tandoori Tiger Prawns</div>
+        <div class="price">36</div>
+        <div class="desc">Charred tiger prawns, ajwain and lime, coal-roasted garlic.</div>
+      </div>
+      <div class="dish reveal">
+        <div class="name">Dal Makhani</div>
+        <div class="price">22</div>
+        <div class="desc">Black lentils, twenty-four hours over low heat, smoked butter.</div>
+        <div class="kicker">Vegetarian</div>
+      </div>
+    </div>
+    <p class="menu-foot reveal">Warm naan, saffron rice and house chutneys served with every table.</p>
+  </div>
+</section>
+
+<!-- ——— PRIVATE DINING (over craft clip) ——— -->
+<section class="cinema right" id="private">
+  <div class="cinema-media">
+    <video class="parallax" muted loop playsinline preload="none">
+      <source src="assets/craft.mp4" type="video/mp4">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3GAJJnOlMngfkgEVQDWdpB2mrmd/hf_20260707_080639_72abe491-7c95-4161-9549-83dc08e76b21.mp4" type="video/mp4">
+    </video>
+    <div class="fallback" aria-hidden="true"></div>
+  </div>
+  <div class="wrap cinema-inner">
+    <div class="cinema-copy reveal">
+      <span class="eyebrow">Private Dining</span>
+      <h2>The chef's<br><em>hands.</em></h2>
+      <p class="big">A room for sixteen, behind the fire. Tasting menus plated at the pass, poured by candlelight.</p>
+      <p>For celebrations, closings and quiet nights that deserve more. Enquire when you reserve.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ——— RESERVE + VISIT ——— -->
+<section id="reserve">
+  <div class="wrap reserve-grid">
+    <div class="visit reveal">
+      <span class="eyebrow">Find Us</span>
+      <h2>926 Rue Sainte-Catherine E</h2>
+      <ul class="visit-list">
+        <li><span class="k">Address</span><span class="v">926 Rue Sainte-Catherine E,<br>Montréal, QC H2L 2E5</span></li>
+        <li><span class="k">Hours</span><span class="v">Tue – Sun · 17:00 — 23:00<br>Closed Monday</span></li>
+        <li><span class="k">Reservations</span><span class="v"><a href="mailto:reservations@lebistroindien.ca">reservations@lebistroindien.ca</a></span></li>
+      </ul>
+      <div class="map-frame">
+        <iframe title="Map — 926 Rue Sainte-Catherine E, Montréal"
+          src="https://www.google.com/maps?q=926+Rue+Sainte-Catherine+E,+Montr%C3%A9al,+QC+H2L+2E5&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div class="res-card reveal">
+      <h3 class="serif">Reserve a Table</h3>
+      <p class="sub">Same-night tables are held by phone. Otherwise, tell us when.</p>
+      <form id="resForm" novalidate>
+        <div class="field">
+          <label for="rName">Name</label>
+          <input type="text" id="rName" name="name" autocomplete="name" required placeholder="Full name">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rDate">Date</label>
+            <input type="date" id="rDate" name="date" required>
+          </div>
+          <div class="field">
+            <label for="rTime">Time</label>
+            <select id="rTime" name="time" required>
+              <option value="">Select</option>
+              <option>17:00</option><option>17:30</option><option>18:00</option>
+              <option>18:30</option><option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option>
+              <option>21:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rParty">Party Size</label>
+            <select id="rParty" name="party" required>
+              <option value="">Select</option>
+              <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+              <option>4 guests</option><option>5 guests</option><option>6 guests</option>
+              <option>7+ (call us)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rPhone">Phone</label>
+            <input type="tel" id="rPhone" name="phone" autocomplete="tel" placeholder="Optional">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-solid">Request Reservation</button>
+      </form>
+      <div class="res-msg" id="resMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— FOOTER ——— -->
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#hero">Le Bistro <em>Indien</em></a>
+    <p>926 Rue Sainte-Catherine E, Montréal, QC H2L 2E5 · Steakhouse &amp; Indian Kitchen</p>
+    <div class="sep"></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* nav solid on scroll */
+  var header = document.getElementById('siteHeader');
+  /* mobile nav toggle */
+  var toggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true':'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ navLinks.classList.remove('open'); toggle.textContent='☰'; toggle.setAttribute('aria-expanded','false'); }
+  });
+
+  /* ——— HERO scroll-scrub ——— */
+  var hero = document.getElementById('hero');
+  var video = document.getElementById('heroVideo');
+  var heroContent = document.querySelector('.hero-content');
+  var scrollCue = document.querySelector('.scroll-cue');
+  var duration = 0, targetTime = 0, curTime = 0, hasVideo = false;
+
+  function initHeroMeta(){
+    duration = video.duration || 0;
+    hasVideo = duration > 0;
+    video.classList.add('ready');
+    try { video.currentTime = Math.max(0.01, curTime); } catch(e){}
+    if(reduce){ video.play().catch(function(){}); }
+  }
+  if(video.readyState >= 1){ initHeroMeta(); }
+  else { video.addEventListener('loadedmetadata', initHeroMeta); }
+  video.addEventListener('error', function(){ if(!video.currentSrc){ hasVideo = false; } });
+
+  /* Prefetch the whole hero clip into memory: scrubbing a fully-local blob is
+     instant, while seeking a half-buffered network stream stutters. Falls back
+     to normal streaming if the fetch fails (e.g. no CORS on the CDN). */
+  var heroReady = false;
+  function markHeroReady(){ if(!heroReady){ heroReady = true; loadCinemaQueue(); } }
+  function prefetchHero(){
+    var src = video.currentSrc;
+    if(!src){ markHeroReady(); return; }
+    fetch(src).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.blob();
+    }).then(function(b){
+      var keep = video.currentTime;
+      video.addEventListener('loadedmetadata', function(){
+        initHeroMeta();
+        try { video.currentTime = keep; } catch(e){}
+        markHeroReady();
+      }, {once:true});
+      video.src = URL.createObjectURL(b);
+      video.load();
+    }).catch(function(){ markHeroReady(); });
+  }
+  if(video.readyState >= 1){ prefetchHero(); }
+  else { video.addEventListener('loadedmetadata', prefetchHero, {once:true}); }
+  setTimeout(markHeroReady, 8000); /* don't hold the other clips hostage forever */
+
+  function heroProgress(){
+    var total = hero.offsetHeight - window.innerHeight;
+    var scrolled = -hero.getBoundingClientRect().top;
+    return Math.min(1, Math.max(0, scrolled / total));
+  }
+
+  function fadeHero(p){
+    var o = Math.max(0, 1 - p * 1.7);
+    heroContent.style.opacity = o;
+    heroContent.style.transform = 'translateY(' + (p * -50) + 'px)';
+    scrollCue.style.opacity = Math.max(0, 1 - p * 4);
+  }
+
+  function tick(){
+    if(hasVideo && !reduce){
+      curTime += (targetTime - curTime) * 0.14;
+      /* only seek when the frame is worth updating and the data is there —
+         seeking into an unbuffered region of a network stream stalls decode */
+      if(Math.abs(targetTime - curTime) > 0.004 && video.readyState >= 2 && !video.seeking){
+        try { video.currentTime = curTime; } catch(e){}
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function onScroll(){
+    if(window.scrollY > 40) header.classList.add('solid'); else header.classList.remove('solid');
+    var p = heroProgress();
+    fadeHero(p);
+    if(hasVideo && !reduce && duration){ targetTime = p * (duration - 0.06); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if(!reduce) requestAnimationFrame(tick);
+
+  /* ——— cinematic section videos ———
+     preload="none" + a sequential queue: the section clips wait for the hero,
+     then load one at a time so they never fight each other for bandwidth. */
+  var cinemaVideos = Array.prototype.slice.call(document.querySelectorAll('.cinema-media video'));
+  var queueIdx = 0;
+  function loadCinemaQueue(){
+    if(queueIdx >= cinemaVideos.length) return;
+    var v = cinemaVideos[queueIdx++];
+    if(v.dataset.loaded){ loadCinemaQueue(); return; }
+    v.dataset.loaded = '1';
+    var next = function(){ setTimeout(loadCinemaQueue, 200); };
+    v.addEventListener('canplaythrough', next, {once:true});
+    v.addEventListener('error', next, {once:true});
+    setTimeout(next, 15000); /* slow network safety valve */
+    v.load();
+    if(v.dataset.wantsPlay && !reduce) v.play().catch(function(){});
+  }
+  var vObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var v = en.target;
+      if(en.isIntersecting){
+        v.dataset.wantsPlay = '1';
+        if(!v.dataset.loaded){ v.dataset.loaded = '1'; v.load(); } /* user got here first — don't wait for the queue */
+        if(!reduce) v.play().catch(function(){});
+      } else { delete v.dataset.wantsPlay; v.pause(); }
+    });
+  }, {rootMargin:'200px', threshold:0.05});
+  cinemaVideos.forEach(function(v){ vObserver.observe(v); });
+
+  /* ——— parallax on cinema videos ——— */
+  var parallaxEls = document.querySelectorAll('.parallax');
+  if(!reduce){
+    var pTick = false;
+    window.addEventListener('scroll', function(){
+      if(pTick) return; pTick = true;
+      requestAnimationFrame(function(){
+        parallaxEls.forEach(function(el){
+          var r = el.getBoundingClientRect();
+          var mid = r.top + r.height/2 - window.innerHeight/2;
+          var shift = Math.max(-60, Math.min(60, -mid * 0.06));
+          el.style.transform = 'translate(-50%,-50%) scale(1.12) translateY(' + shift + 'px)';
+        });
+        pTick = false;
+      });
+    }, {passive:true});
+  }
+
+  /* ——— reveal on scroll ——— */
+  var rObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); rObserver.unobserve(en.target); } });
+  }, {threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(function(el){ rObserver.observe(el); });
+
+  /* ——— reservation form ——— */
+  var dateInput = document.getElementById('rDate');
+  var today = new Date();
+  var iso = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  dateInput.min = iso;
+  dateInput.value = iso;
+
+  var form = document.getElementById('resForm');
+  var msg = document.getElementById('resMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var date = form.date.value;
+    var time = form.time.value;
+    var party = form.party.value;
+    if(!name || !date || !time || !party){
+      msg.className = 'res-msg show';
+      msg.innerHTML = 'Please add your name, date, time and party size.';
+      return;
+    }
+    var d = new Date(date + 'T00:00:00');
+    var pretty = d.toLocaleDateString('en-CA', {weekday:'long', month:'long', day:'numeric'});
+    msg.className = 'res-msg show';
+    msg.innerHTML = '<strong>Thank you, ' + name.split(' ')[0] + '.</strong><br>We’ll confirm your table for ' + party.toLowerCase() +
+      ' on ' + pretty + ' at ' + time + ' by email shortly.';
+    form.reset();
+    dateInput.value = iso;
+  });
+})();
+</script>
+</body>
+</html>
